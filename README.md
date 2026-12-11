@@ -25,7 +25,7 @@ Directions: `NORTH`, `SOUTH`, `EAST`, `WEST`. Input is case-insensitive.
 ## Map
 
 ```text
-Entrance --EAST--> Gallery --NORTH--> Archive (dark)
+Entrance --EAST--> Gallery --NORTH--> Archive (dark, unlit Lantern) --EAST--> Crypt
                       |  \
                       |   SOUTH (Wooden Door, unlocked) --> Chapel
                       |

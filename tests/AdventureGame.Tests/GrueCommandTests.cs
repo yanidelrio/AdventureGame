@@ -73,6 +73,28 @@ public class GrueCommandTests
     }
 
     [Fact]
+    public void OtherAvailableExitInDarkness_IsFatalBeforeMovement()
+    {
+        string output = Play("GO EAST", "GO NORTH", "GO EAST", "QUIT");
+        Assert.Contains("A Grue devours you. You have been defeated.", output);
+        Assert.DoesNotContain("You move EAST to Crypt.", output);
+        Assert.DoesNotContain("You leave the dungeon.", output);
+    }
+
+    [Theory]
+    [InlineData("TAKE LANTERN", "You take the Lantern.")]
+    [InlineData("USE LANTERN",  "You are not carrying LANTERN.")]
+    public void SwitchedOffLampOnFloorInDarkness_IsFatal(string attempt, string normalOutcome)
+    {
+        string output = Play("GO EAST", "TAKE LAMP", "USE LAMP", "GO NORTH", "USE LAMP", attempt, "QUIT");
+        int dark = output.IndexOf("The room falls dark.", StringComparison.Ordinal);
+        int grue = output.IndexOf("A Grue devours you.", StringComparison.Ordinal);
+        Assert.True(dark >= 0 && grue > dark);
+        Assert.DoesNotContain(normalOutcome, output);
+        Assert.DoesNotContain("You leave the dungeon.", output);
+    }
+
+    [Fact]
     public void UnknownVerbInDarkness_IsRejectedAndRetreatStillWorks()
     {
         string output = Play("GO EAST", "GO NORTH", "FLY NORTH", "GO SOUTH", "QUIT");

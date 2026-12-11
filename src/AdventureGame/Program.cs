@@ -20,9 +20,11 @@ public class Program
         Room workshop  = new Room("Workshop",   "A quiet workshop lined with tools and benches.");
         Room innerHall = new Room("Inner Hall", "A quiet hall behind the workshop.");
         Room chapel    = new Room("Chapel",     "A small chapel with a cracked stained-glass window.");
+        Room crypt     = new Room("Crypt",      "A narrow crypt with empty stone niches.");
 
         entrance.Connect(EAST,  gallery);
         gallery.Connect(NORTH,  archive);
+        archive.Connect(EAST,   crypt);   // second exit from the dark room (GDD 9.2)
         gallery.Connect(EAST,   storage);
         gallery.Connect(SOUTH,  chapel);
         workshop.Connect(EAST,  innerHall);
@@ -47,6 +49,10 @@ public class Program
         gallery.PlaceItem(copperRing);
         gallery.PlaceItem(lamp);
         archive.PlaceItem(brassToken);
+
+        // A switched-off lamp lying in the dark room (GDD 9.2: TAKE/USE in darkness).
+        Lamp lantern = new Lamp("Lantern", "An old brass lantern, unlit.");
+        archive.PlaceItem(lantern);
 
         Weapon weapon = new Weapon("Weapon", "A balanced sword suited to fighting a Goblin.");
         Potion potion = new Potion("Potion", "A small vial of restorative medicine.");
