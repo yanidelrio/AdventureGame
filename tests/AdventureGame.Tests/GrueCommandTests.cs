@@ -52,6 +52,27 @@ public class GrueCommandTests
     }
 
     [Fact]
+    public void WoodenDoor_IsClosedButUnlockedAndOpensWithoutKey()
+    {
+        string output = Play("GO EAST", "GO SOUTH", "OPEN WOODEN DOOR", "GO SOUTH",
+                             "GO NORTH", "OPEN WOODEN DOOR", "QUIT");
+
+        int blocked  = output.IndexOf("The Wooden Door is closed. You cannot pass.", StringComparison.Ordinal);
+        int opened   = output.IndexOf("You open the Wooden Door.", StringComparison.Ordinal);
+        int entered  = output.IndexOf("You move SOUTH to Chapel.", StringComparison.Ordinal);
+        int returned = output.IndexOf("You move NORTH to Gallery.", StringComparison.Ordinal);
+        int already  = output.IndexOf("The Wooden Door is already open.", StringComparison.Ordinal);
+
+        Assert.True(blocked >= 0);
+        Assert.True(opened > blocked);
+        Assert.True(entered > opened);
+        Assert.True(returned > entered);
+        Assert.True(already > returned);
+        Assert.DoesNotContain("You need its key", output);
+        Assert.Contains("You leave the dungeon.", output);
+    }
+
+    [Fact]
     public void UnknownVerbInDarkness_IsRejectedAndRetreatStillWorks()
     {
         string output = Play("GO EAST", "GO NORTH", "FLY NORTH", "GO SOUTH", "QUIT");

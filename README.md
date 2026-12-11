@@ -26,6 +26,8 @@ Directions: `NORTH`, `SOUTH`, `EAST`, `WEST`. Input is case-insensitive.
 
 ```text
 Entrance --EAST--> Gallery --NORTH--> Archive (dark)
+                      |  \
+                      |   SOUTH (Wooden Door, unlocked) --> Chapel
                       |
                     EAST (Iron Door, key in Archive)
                       |

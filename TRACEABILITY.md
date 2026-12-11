@@ -18,7 +18,7 @@ Manual play-through of every GDD section 9 checklist is not yet recorded.
 | AGB-FR-011 | TESTED | `Player.TryDrop`, `TakeTests` | |
 | AGB-FR-012 | TESTED | `UseCommand`, `ItemUseTests` | |
 | AGB-FR-013 | TESTED | `Lamp`, `Potion`, `Weapon`, `ItemUseTests` | Targets rejected for Lamp/Potion. |
-| AGB-FR-014 | TESTED | `Door`, `TreasureChest`, `Program.Main` | Locked door, closed unlocked door, locked chest. |
+| AGB-FR-014 | TESTED | `Door`, `TreasureChest`, `Program.Main`, `GrueCommandTests.WoodenDoor_*` | Locked Iron Door, unlocked closed Wooden Door, locked chest. |
 | AGB-FR-015 | TESTED | `Door.TryOpen`, `TreasureChest.TryOpen` | Key not consumed. |
 | AGB-FR-016 | TESTED | `DoorTests`, `TreasureChestTests` | Already-open feedback. |
 | AGB-FR-017 | TESTED | `Lever`, `InteractCommand`, `InteractableTests` | |

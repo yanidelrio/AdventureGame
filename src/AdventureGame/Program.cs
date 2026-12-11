@@ -19,10 +19,12 @@ public class Program
         Room storage   = new Room("Storage",    "A small storeroom with stacked wooden crates.");
         Room workshop  = new Room("Workshop",   "A quiet workshop lined with tools and benches.");
         Room innerHall = new Room("Inner Hall", "A quiet hall behind the workshop.");
+        Room chapel    = new Room("Chapel",     "A small chapel with a cracked stained-glass window.");
 
         entrance.Connect(EAST,  gallery);
         gallery.Connect(NORTH,  archive);
         gallery.Connect(EAST,   storage);
+        gallery.Connect(SOUTH,  chapel);
         workshop.Connect(EAST,  innerHall);
 
         // ── Keys and Doors ───────────────────────────────────────────────────
@@ -30,6 +32,10 @@ public class Program
         Door ironDoor = new Door("Iron Door", ironKey);
         archive.PlaceItem(ironKey);
         gallery.AttachDoor(EAST, ironDoor);
+
+        // Unlocked but closed door (GDD AGB-FR-014): opens without a key.
+        Door woodenDoor = new Door("Wooden Door");
+        gallery.AttachDoor(SOUTH, woodenDoor);
 
         // ── Items ────────────────────────────────────────────────────────────
         Item oldCoin    = new Item("Old Coin",    "A tarnished coin stamped with a forgotten crest.");
