@@ -237,8 +237,8 @@ public class Program
             Console.WriteLine($"  Mechanism: {interactable.Name} ({interactable.Status})");
 
         // Goblins
-        foreach (Goblin g in room.Goblins)
-            Console.WriteLine($"  Creature: {g.Name}");
+        foreach (Creature creature in room.Goblins)
+            Console.WriteLine($"  Creature: {creature.Appearance}");
 
         // Treasure Chest
         if (room.Chest is TreasureChest tc)

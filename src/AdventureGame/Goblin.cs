@@ -2,12 +2,11 @@ using System;
 
 namespace AdventureGame;
 
-public class Goblin
+public class Goblin : Creature
 {
-    public string Name             { get; }
     public string GuardedDirection { get; }
 
-    public Goblin(string name, string guardedDirection)
+    public Goblin(string name, string guardedDirection) : base(name)
     {
         if (guardedDirection != Room.NORTH && guardedDirection != Room.SOUTH &&
             guardedDirection != Room.EAST  && guardedDirection != Room.WEST)
@@ -15,9 +14,10 @@ public class Goblin
             throw new ArgumentException("Use a cardinal direction.", nameof(guardedDirection));
         }
 
-        Name             = name;
         GuardedDirection = guardedDirection;
     }
+
+    public override string Appearance => $"{Name} (guarding the {GuardedDirection} exit)";
 
     public bool TryBlockPassage(Player player, string direction, out string message)
         => TryBlockPassage(player, direction, out message, out _);

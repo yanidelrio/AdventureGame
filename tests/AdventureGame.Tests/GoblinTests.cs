@@ -20,6 +20,17 @@ public class GoblinTests
     }
 
     [Fact]
+    public void Goblin_IsACreatureAndSuppliesItsOwnAppearance()
+    {
+        Creature creature = new Goblin("Goblin", Room.EAST);
+
+        Assert.True(typeof(Creature).IsAbstract);
+        Assert.Equal("Goblin", creature.Name);
+        Assert.Equal("Goblin (guarding the EAST exit)", creature.Appearance);
+        Assert.Throws<ArgumentException>(() => new Goblin(" ", Room.EAST));
+    }
+
+    [Fact]
     public void GuardedMovement_WoundsThenDefeatsWithoutMoving()
     {
         Room storage  = new Room("Storage",  "A lit storeroom.");
